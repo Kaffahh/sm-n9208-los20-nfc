@@ -1,6 +1,6 @@
-# SM-N9208 Note 5 — Stock Recovery, Debloat & LineageOS 20 NFC (PN547/PN548AD) Research
+# SM-N9208 Note 5 - Stock Recovery, Debloat & LineageOS 20 NFC (PN547/PN548AD) Research
 
-Dokumentasi dan eksperimen untuk menghidupkan kembali **Samsung Galaxy Note 5 (SM-N9208, Exynos 7420)** — termasuk perbaikan **NFC (`PN548AD` / `/dev/pn547`)**, **S-Pen**, debloat tanpa root, dan riset port **NXP PN547/PN548AD NFC ke LineageOS 20 (Android 13)**.
+Dokumentasi dan eksperimen untuk menghidupkan kembali **Samsung Galaxy Note 5 (SM-N9208, Exynos 7420)** - termasuk perbaikan **NFC (`PN548AD` / `/dev/pn547`)**, **S-Pen**, debloat tanpa root, dan riset port **NXP PN547/PN548AD NFC ke LineageOS 20 (Android 13)**.
 
 > *English summary: Research, scripts, and configs for Samsung Galaxy Note 5 **SM-N9208** (Southeast Asia / Dual-SIM). Documents why unified `noblelte` LineageOS 20 builds fail NFC on SM-N9208, safe Stock Android 7.0 (`N9208XXU5CVG1`) recovery via Heimdall + ADB debloat, and ongoing work to bring up NXP **PN548AD (`/dev/pn547`)** NFC on LineageOS 20.*
 
@@ -15,8 +15,8 @@ Unified `noblelte` AOSP/LineageOS builds target the SM-N920C (`S3FWRN5` / `sec-n
 | **LineageOS 20 (`noblelte`)** | `android.hardware.nfc@1.2-service.exynos7420` → `sec-nfc` (`5-0027`) | `exynos5-hsi2c 13670000.hsi2c: ack was not received at write` / `sec-nfc 5-0027: send failed: return: -6` |
 | **Stock SM-N9208 (`NRD90M.N9208XXU5CVG1`)** | **NXP PN548AD** (`/dev/pn547`, `libnfc-nxp.conf`, `libnfc-nxp_RF.conf`, `libpn548ad_fw.so`) | **Working ✅** |
 
-Reference firmware blob (pull from your own SM-N9208 Stock ROM — not committed here):
-- `/system/vendor/firmware/libpn548ad_fw.so` — `38031` bytes, MD5 `5c269aadfc82ad987d6a27775a282358`
+Reference firmware blob (pull from your own SM-N9208 Stock ROM - not committed here):
+- `/system/vendor/firmware/libpn548ad_fw.so` - `38031` bytes, MD5 `5c269aadfc82ad987d6a27775a282358`
 
 ---
 
@@ -25,7 +25,7 @@ Reference firmware blob (pull from your own SM-N9208 Stock ROM — not committed
 | Path | Description |
 | :--- | :--- |
 | [`CHECKLIST_SM-N9208.md`](./CHECKLIST_SM-N9208.md) | Panduan clean flash Stock Android 7.0 (`N9208XXU5CVG1`, XID, binary `U5`), verifikasi hardware, & optimasi baterai/baca manhwa. |
-| [`debloat_n9208.sh`](./debloat_n9208.sh) | Script ADB debloat tanpa root (`pm uninstall -k --user 0`) — menghapus 36+ bloatware sambil mempertahankan NFC, Samsung Health/HRM, Play Services, WebView, S-Pen, Dual-SIM, & Galaxy Store. |
+| [`debloat_n9208.sh`](./debloat_n9208.sh) | Script ADB debloat tanpa root (`pm uninstall -k --user 0`) - menghapus 36+ bloatware sambil mempertahankan NFC, Samsung Health/HRM, Play Services, WebView, S-Pen, Dual-SIM, & Galaxy Store. |
 | [`nfc_backup_n9208/etc/`](./nfc_backup_n9208/etc/) | Konfigurasi NFC NXP asli yang diekstrak dari Stock SM-N9208 (`libnfc-nxp.conf`, `libnfc-nxp_RF.conf`, `libnfc-brcm.conf`, `nfcee_access.xml`, `security_nfc_profile.dat`). |
 | [`patches/0001-kernel-noblelte-uni-pn547.patch`](./patches/0001-kernel-noblelte-uni-pn547.patch) | Patch kernel `lineage-20` untuk mengaktifkan `CONFIG_NFC_PN547=y` + node DTS `pn547@2B` di `exynos7420-noblelte_uni_open_09.dts` (pengganti `sec-nfc@27`) + fix assembler `proc.S` untuk GCC modern. |
 
@@ -65,7 +65,7 @@ Planned steps:
 - [ ] Pack `Image` + `dtb` into LineageOS 20 (`noblelte`) `boot.img` & deploy NXP NFC HAL + merged `libnfc-nxp.conf`
 - [ ] Test card reading (Indonesian e-money: Mandiri e-money, Flazz, TapCash, Brizzi)
 
-> **Warning:** Never enable `CONFIG_SEC_NFC` and `CONFIG_NFC_PN547` simultaneously in the Exynos 7420 kernel — they share GPIO/IRQ lines and will kernel panic.
+> **Warning:** Never enable `CONFIG_SEC_NFC` and `CONFIG_NFC_PN547` simultaneously in the Exynos 7420 kernel - they share GPIO/IRQ lines and will kernel panic.
 
 ---
 
