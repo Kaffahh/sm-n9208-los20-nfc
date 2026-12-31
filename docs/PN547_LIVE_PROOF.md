@@ -83,3 +83,26 @@ Compiled statically with `aarch64-linux-gnu-gcc -O2 -static` from `yaxiaiyuting/
 ## 3. Remaining Step
 
 Replace the userspace Samsung HAL (`/vendor/bin/hw/android.hardware.nfc@1.2-service.exynos7420` + `/vendor/lib64/nfc_nci_sec.so`) with the NXP PN548AD HAL (`android.hardware.nfc@1.2-service` + `nfc_nci_nxp.so`), merged `libnfc-nxp.conf`, `libnfc-nci.conf` (`POLLING_TECH_MASK=0xCF`, `NFA_MAX_EE_SUPPORTED=0x03`), and `libpn548ad_fw.so`.
+
+## 4. FULL ANDROID STACK SUCCESS (`mState=on`!)
+
+After replacing the Samsung HAL with NXP's Android 13 HIDL service (`TheMuppets/proprietary_vendor_samsung_a73xq` branch `lineage-20`) + `libpn548ad_fw.so` (Stock SM-N9208) + `libnfc-nxp.conf` / `libnfc-nci.conf` (from `yaxiaiyuting/zerofltectc-los20-fix`), the only remaining error was a 64-bit ioctl mismatch:
+
+```text
+NxpTml  : NfccReset, VEN eType 1
+pn547_dev_ioctl bad ioctl 1074325761   (0x4008e901 = _IOW(0xE9, 0x01, long))
+```
+
+Adding `case 0x4008e901U:` next to `case PN547_SET_PWR:` in `drivers/nfc/pn547.c`, rebuilding `boot-los20-pn547.img`, and rebooting produced:
+
+```text
+$ dumpsys nfc | grep -E 'mState=|mScreenState='
+mState=on
+mScreenState=ON_UNLOCKED
+
+NxpTml  : PN54X - I2C Write successful.....
+NxpTml  : PN54X - I2C Read successful.....
+NxpHal  : phNxpNciHal_print_res_status: response status =STATUS_OK
+NxpHal  : > Polling Loop Started
+libnfc_nci: nfaConnectionCallback: NFA_RF_DISCOVERY_STARTED_EVT: status = 0
+```

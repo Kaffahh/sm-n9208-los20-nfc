@@ -79,3 +79,23 @@ index 097e3690..1f42dbe1 100644
  
  /*
   *	__cpu_setup
+diff --git a/drivers/nfc/pn547.c b/drivers/nfc/pn547.c
+index 62009e5e..2d1a63ea 100644
+--- a/drivers/nfc/pn547.c
++++ b/drivers/nfc/pn547.c
+@@ -476,6 +476,7 @@ long pn547_dev_ioctl(struct file *filp,
+ 	p61_access_lock(pn547_dev);
+ 	switch (cmd) {
+ 	case PN547_SET_PWR:
++	case 0x4008e901U: /* _IOW(0xE9, 0x01, long) - 64-bit NXP Android 13 HAL */
+ 	{
+ 		p61_access_state_t current_state = P61_STATE_INVALID;
+ 		p61_get_access_state(pn547_dev, &current_state);
+@@ -882,6 +883,7 @@ long pn547_dev_ioctl(struct file *filp,
+ #else
+ 	switch (cmd) {
+ 	case PN547_SET_PWR:
++	case 0x4008e901U: /* _IOW(0xE9, 0x01, long) - 64-bit NXP Android 13 HAL */
+ 		if (arg == 2) {
+ 			/* power on with firmware download (requires hw reset)
+ 			 */
