@@ -62,7 +62,8 @@ Planned steps:
 - [x] Extract & preserve original SM-N9208 NXP NFC config files
 - [x] Shallow-clone `android_kernel_samsung_universal7420` & inspect `noblelte` defconfig/DTS for `CONFIG_NFC_PN547` (see [`docs/PN547_KERNEL_FINDINGS.md`](./docs/PN547_KERNEL_FINDINGS.md))
 - [x] Compile patched `Image` (22 MB) + `exynos7420-noblelte_uni_open_09.dtb` (187 KB) with `CONFIG_NFC_PN547=y`, `CONFIG_NFC_PN547_LDO_CONTROL=y`, `sec-nfc` disabled, and `pn547@2B` verified inside compiled DTB
-- [ ] Pack `Image` + `dtb` into LineageOS 20 (`noblelte`) `boot.img` & deploy NXP NFC HAL + merged `libnfc-nxp.conf`
+- [x] Boot LineageOS 20.0 (`noblelte`) with patched kernel & verify **live NXP PN548AD hardware** (`/dev/pn547` bound to `5-002b`, `CORE_RESET` OK, `CORE_INIT` FW `10.01.22`, `RF_DISCOVER` `status=0` — see [`docs/PN547_LIVE_PROOF.md`](./docs/PN547_LIVE_PROOF.md))
+- [ ] Replace Samsung userspace HAL (`nfc_nci_sec.so`) with NXP PN548AD HAL (`android.hardware.nfc@1.2-service` + `nfc_nci_nxp.so` + merged `libnfc-nxp.conf` + `libpn548ad_fw.so`)
 - [ ] Test card reading (Indonesian e-money: Mandiri e-money, Flazz, TapCash, Brizzi)
 
 > **Warning:** Never enable `CONFIG_SEC_NFC` and `CONFIG_NFC_PN547` simultaneously in the Exynos 7420 kernel - they share GPIO/IRQ lines and will kernel panic.
