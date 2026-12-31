@@ -1,0 +1,81 @@
+diff --git a/arch/arm64/boot/dts/exynos7420-noblelte_uni_open_09.dts b/arch/arm64/boot/dts/exynos7420-noblelte_uni_open_09.dts
+index bdbafaa4..ee30f1bd 100755
+--- a/arch/arm64/boot/dts/exynos7420-noblelte_uni_open_09.dts
++++ b/arch/arm64/boot/dts/exynos7420-noblelte_uni_open_09.dts
+@@ -743,30 +743,21 @@
+ 
+ 	hsi2c@13670000 {
+ 		status = "okay";
+-		sec-nfc@27 {
+-			compatible = "sec-nfc";
+-			reg = <0x27>;
++		pn547@2B {
++			compatible = "pn547";
++			reg = <0x2B>;
+ 
+ 			interrupts = <6 0 0>;
+ 			interrupt-parent = <&gpa0>;
+ 
+-			sec-nfc,ven-gpio = <&gpf1 5 0>;
+-			sec-nfc,irq-gpio = <&gpa0 6 0>;
+-			sec-nfc,firm-gpio = <&gpf5 4 0>;
+-			sec-nfc,clk_use = <2>;
+-			sec-nfc,i2c_1p8 = "VDD20_1P8_AP";
+ 			pinctrl-names = "default";
+-			pinctrl-0 = <&nfc_n5_en &nfc_n5_firm>;
+-			clock-names = "sclk_isp_sensor1",
+-				"mout_sclk_isp_sensor1",
+-				"dout_sclk_isp_sensor1_a",
+-				"dout_sclk_isp_sensor1_b",
+-				"gate_top_cam1";
+-			clocks = <&clock 34>,
+-				<&clock 3067>,
+-				<&clock 4092>,
+-				<&clock 4093>,
+-				<&clock 2780>;
++			pinctrl-0 = <&nfc_pn547_en &nfc_n5_firm>;
++			pn547,ven-gpio = <&gpf1 5 0>;
++			pn547,firm-gpio = <&gpf5 4 0>;
++			pn547,irq-gpio = <&gpa0 6 0>;
++			pn547,clk_req-gpio = <&gpa2 6 0xf>;
++			pn547,pwr_req = <&gpr2 0 0>;
++			pn547,i2c_1p8 = "VDD20_1P8_AP";
+ 		};
+ 
+ 		max77838@60 {
+diff --git a/arch/arm64/configs/exynos7420-noblelte_defconfig b/arch/arm64/configs/exynos7420-noblelte_defconfig
+index fe132016..3af8f472 100644
+--- a/arch/arm64/configs/exynos7420-noblelte_defconfig
++++ b/arch/arm64/configs/exynos7420-noblelte_defconfig
+@@ -1044,7 +1044,7 @@ CONFIG_SAMSUNG_NFC=y
+ #
+ # Near Field Communication (NFC) devices
+ #
+-CONFIG_SEC_NFC=y
++# CONFIG_SEC_NFC is not set
+ # CONFIG_SEC_NFC_I2C is not set
+ CONFIG_SEC_NFC_PRODUCT_N5=y
+ # CONFIG_SEC_NFC_IF_UART is not set
+@@ -1057,7 +1057,8 @@ CONFIG_ESE_P3_LSI=y
+ CONFIG_ESE_SECURE_ENABLE=y
+ CONFIG_ESE_SECURE_GPIO="gpg4"
+ CONFIG_ESE_SECURE_SPI_PORT=3
+-# CONFIG_NFC_PN547 is not set
++CONFIG_NFC_PN547=y
++CONFIG_NFC_PN547_LDO_CONTROL=y
+ # CONFIG_NFC_P61 is not set
+ CONFIG_SEC_NFC_LDO_CONTROL=y
+ # CONFIG_SEC_NFC_SENN3AB is not set
+diff --git a/arch/arm64/mm/proc.S b/arch/arm64/mm/proc.S
+index 097e3690..1f42dbe1 100644
+--- a/arch/arm64/mm/proc.S
++++ b/arch/arm64/mm/proc.S
+@@ -184,7 +184,7 @@ ENTRY(cpu_do_switch_mm)
+ 	ret
+ ENDPROC(cpu_do_switch_mm)
+ 
+-	.section ".text.init", #alloc, #execinstr
++	.section ".text.init", "ax"
+ 
+ /*
+  *	__cpu_setup

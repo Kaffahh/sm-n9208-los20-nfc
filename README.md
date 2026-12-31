@@ -27,6 +27,7 @@ Reference firmware blob (pull from your own SM-N9208 Stock ROM — not committed
 | [`CHECKLIST_SM-N9208.md`](./CHECKLIST_SM-N9208.md) | Panduan clean flash Stock Android 7.0 (`N9208XXU5CVG1`, XID, binary `U5`), verifikasi hardware, & optimasi baterai/baca manhwa. |
 | [`debloat_n9208.sh`](./debloat_n9208.sh) | Script ADB debloat tanpa root (`pm uninstall -k --user 0`) — menghapus 36+ bloatware sambil mempertahankan NFC, Samsung Health/HRM, Play Services, WebView, S-Pen, Dual-SIM, & Galaxy Store. |
 | [`nfc_backup_n9208/etc/`](./nfc_backup_n9208/etc/) | Konfigurasi NFC NXP asli yang diekstrak dari Stock SM-N9208 (`libnfc-nxp.conf`, `libnfc-nxp_RF.conf`, `libnfc-brcm.conf`, `nfcee_access.xml`, `security_nfc_profile.dat`). |
+| [`patches/0001-kernel-noblelte-uni-pn547.patch`](./patches/0001-kernel-noblelte-uni-pn547.patch) | Patch kernel `lineage-20` untuk mengaktifkan `CONFIG_NFC_PN547=y` + node DTS `pn547@2B` di `exynos7420-noblelte_uni_open_09.dts` (pengganti `sec-nfc@27`) + fix assembler `proc.S` untuk GCC modern. |
 
 ---
 
@@ -60,8 +61,8 @@ Planned steps:
 - [x] Recover & verify Stock `NRD90M.N9208XXU5CVG1` via Heimdall (`BOOT`, `RECOVERY`, `SYSTEM`, `CACHE`, `HIDDEN`, `USERDATA`)
 - [x] Extract & preserve original SM-N9208 NXP NFC config files
 - [x] Shallow-clone `android_kernel_samsung_universal7420` & inspect `noblelte` defconfig/DTS for `CONFIG_NFC_PN547` (see [`docs/PN547_KERNEL_FINDINGS.md`](./docs/PN547_KERNEL_FINDINGS.md))
-- [ ] Build patched `boot.img` (`CONFIG_NFC_PN547=y`, `# CONFIG_SEC_NFC is not set`, `# CONFIG_BPF_UNPRIV_DEFAULT_OFF is not set`, `sea_xtc` DTBs)
-- [ ] Prepare merged `libnfc-nxp.conf` + NXP NFC HAL deployment for LineageOS 20 (`noblelte`)
+- [x] Compile patched `Image` (22 MB) + `exynos7420-noblelte_uni_open_09.dtb` (187 KB) with `CONFIG_NFC_PN547=y`, `CONFIG_NFC_PN547_LDO_CONTROL=y`, `sec-nfc` disabled, and `pn547@2B` verified inside compiled DTB
+- [ ] Pack `Image` + `dtb` into LineageOS 20 (`noblelte`) `boot.img` & deploy NXP NFC HAL + merged `libnfc-nxp.conf`
 - [ ] Test card reading (Indonesian e-money: Mandiri e-money, Flazz, TapCash, Brizzi)
 
 > **Warning:** Never enable `CONFIG_SEC_NFC` and `CONFIG_NFC_PN547` simultaneously in the Exynos 7420 kernel — they share GPIO/IRQ lines and will kernel panic.
