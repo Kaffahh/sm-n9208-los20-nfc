@@ -1,0 +1,40 @@
+# Personal backups — NEVER commit
+backup_sdcard/
+**/backup_sdcard/
+
+# Large Samsung firmware dumps & images
+firmware/
+*.tar
+*.tar.md5
+*.zip
+*.img
+*.pit
+*.bin
+
+# Cloned third-party research repos (referenced by link in README)
+los20_nfc_research/
+android_kernel_samsung_universal7420/
+
+# Proprietary large binary blobs (keep configs only; pull blobs from own device)
+nfc_backup_n9208/lib/
+nfc_backup_n9208/lib64/
+nfc_backup_n9208/firmware/
+
+# Secrets, credentials, env & keys
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.jks
+*.keystore
+*secret*
+*token*
+*credential*
+
+# Build outputs, logs & temp files
+out/
+*.log
+*.tmp
+*.bak
+.DS_Store
