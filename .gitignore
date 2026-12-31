@@ -34,6 +34,7 @@ nfc_backup_n9208/firmware/
 
 # Build outputs, logs & temp files
 out/
+los20_build/
 *.log
 *.tmp
 *.bak
