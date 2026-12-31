@@ -59,8 +59,8 @@ Planned steps:
 - [x] Verify exact SM-N9208 NFC hardware (`/dev/pn547`, `libpn548ad_fw.so`)
 - [x] Recover & verify Stock `NRD90M.N9208XXU5CVG1` via Heimdall (`BOOT`, `RECOVERY`, `SYSTEM`, `CACHE`, `HIDDEN`, `USERDATA`)
 - [x] Extract & preserve original SM-N9208 NXP NFC config files
-- [ ] Shallow-clone `android_kernel_samsung_universal7420` & inspect `noblelte` defconfig/DTS for `CONFIG_NFC_PN547`
-- [ ] Build patched `boot.img` (`CONFIG_NFC_PN547=y`, `# CONFIG_SEC_NFC is not set`, `# CONFIG_BPF_UNPRIV_DEFAULT_OFF is not set`)
+- [x] Shallow-clone `android_kernel_samsung_universal7420` & inspect `noblelte` defconfig/DTS for `CONFIG_NFC_PN547` (see [`docs/PN547_KERNEL_FINDINGS.md`](./docs/PN547_KERNEL_FINDINGS.md))
+- [ ] Build patched `boot.img` (`CONFIG_NFC_PN547=y`, `# CONFIG_SEC_NFC is not set`, `# CONFIG_BPF_UNPRIV_DEFAULT_OFF is not set`, `sea_xtc` DTBs)
 - [ ] Prepare merged `libnfc-nxp.conf` + NXP NFC HAL deployment for LineageOS 20 (`noblelte`)
 - [ ] Test card reading (Indonesian e-money: Mandiri e-money, Flazz, TapCash, Brizzi)
 
